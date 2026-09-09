@@ -17,6 +17,13 @@ The two main theorems have proofs relative to the following open lemmas:
 These are substantive machine construction obligations. The submission does
 not yet give unconditional machine-level proofs of the two main theorems.
 
+`proofs/Lax307052Proofs/StackSearch.lean` supplies an explicit stack evaluator
+with proofs of termination, agreement with recursive reachability, and a
+bound on the encoded stack throughout execution. It takes adjacency as a
+Boolean function. Its operations and adjacency queries still need a verified
+implementation on the work tape; these lemmas do not discharge
+`SearchMachine.implement`.
+
 The space convention counts the initial work cell and every work position
 visited by any branch. Finite configurations retain all cells within the
 bound, including blank cells. Their graph is a mathematical representation;

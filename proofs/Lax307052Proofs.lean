@@ -4,3 +4,4 @@ import Lax307052Proofs.ConfigCount
 import Lax307052Proofs.Configurations
 import Lax307052Proofs.Savitch
 import Lax307052Proofs.SearchBounds
+import Lax307052Proofs.StackSearch
