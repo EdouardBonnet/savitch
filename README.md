@@ -4,31 +4,31 @@ Lax submission **lax-307052**. The main statements are Savitch's quadratic
 deterministic space simulation and `PSPACE = NPSPACE`, using the machine
 classes from lax-434930.
 
-The proof network records checked proofs of path splitting, short paths,
-recursive reachability, the configuration count, the correspondence between
-runs and configuration paths, and correctness of the configuration search.
-The two main theorems have proofs relative to the following open lemmas:
+All 12 statements have closed proof dependencies within Lax. In particular,
+`SearchMachine.implement` and `PolyBounds.polynomial_constructible` have
+machine constructions checked by Lean.
 
-- `SearchMachine.implement`: construct a deterministic machine for the
-  recursive configuration search and prove its quadratic space bound.
-- `PolyBounds.polynomial_constructible`: construct a machine that
-  realizes the positive space bound `p(n) + n + 2`.
+The simulation constructs its space bound, checks encoded configuration
+edges, and evaluates recursive reachability using parallel stacks. A
+verified compiler translates each stack operation to the original work-tape
+model. The combined machine halts, preserves acceptance, and uses quadratic
+space. The implementation lemma assumes the original machine's space bound;
+the statement of Savitch's theorem is unchanged.
 
-These are substantive machine construction obligations. The submission does
-not yet give unconditional machine-level proofs of the two main theorems.
+The main implementation files in `proofs/Lax307052Proofs/` are:
 
-`proofs/Lax307052Proofs/StackSearch.lean` supplies an explicit stack evaluator
-with proofs of termination, agreement with recursive reachability, and a
-bound on the encoded stack throughout execution. It takes adjacency as a
-Boolean function. Its operations and adjacency queries still need a verified
-implementation on the work tape; these lemmas do not discharge
-`SearchMachine.implement`.
+- `StackMachine.lean` and `StackLanguage.lean`: the stack compiler.
+- `GraphQuery.lean` and `EncodedGraph.lean`: configuration queries and their
+  correspondence with machine acceptance.
+- `SearchExecution.lean` and `ConstructedSearch.lean`: recursive search and
+  the assembled deterministic machine.
+- `PolynomialConstructor.lean`: a machine realizing `p(n) + n + 2`, with
+  its final work position verified by `ParkMachine.lean`.
 
 The space convention counts the initial work cell and every work position
 visited by any branch. Finite configurations retain all cells within the
 bound, including blank cells. Their graph is a mathematical representation;
-its classical numbering does not itself establish a space-efficient machine
-implementation.
+the machine implementation uses an explicit binary encoding.
 
 Supporting statements are labeled `lemma`; only the named main results are
 labeled `theorem`. Proof edges are extracted from the actual Lean assumption

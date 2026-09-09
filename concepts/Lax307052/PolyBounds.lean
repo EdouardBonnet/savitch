@@ -7,7 +7,8 @@ type: lemma
 ---
 For every polynomial $p$ with natural coefficients, the positive bound
 $p(n)+n+2$ is fully space-constructible.
-The machine construction is an open proof obligation.
+Nested input counters append the polynomial terms to a unary output track.
+A final scan halts at the required work position.
 -/
 
 namespace Lax307052.PolyBounds

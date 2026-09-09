@@ -9,6 +9,7 @@ import Lax307052Proofs.ConfigurationEncoding
 import Lax307052Proofs.ConfigurationWords
 import Lax307052Proofs.Configurations
 import Lax307052Proofs.ConstructedSearch
+import Lax307052Proofs.CountInput
 import Lax307052Proofs.DecodeQuery
 import Lax307052Proofs.EncodedGraph
 import Lax307052Proofs.FiniteCoding
@@ -20,8 +21,11 @@ import Lax307052Proofs.MachinePaths
 import Lax307052Proofs.MachinePatterns
 import Lax307052Proofs.MapStack
 import Lax307052Proofs.PairScan
+import Lax307052Proofs.ParkMachine
 import Lax307052Proofs.ParseQuery
 import Lax307052Proofs.PatternAutomata
+import Lax307052Proofs.PolyBounds
+import Lax307052Proofs.PolynomialConstructor
 import Lax307052Proofs.ProgramComposition
 import Lax307052Proofs.QueryRegisters
 import Lax307052Proofs.QueryStages
@@ -45,3 +49,4 @@ import Lax307052Proofs.TapeInterpreter
 import Lax307052Proofs.TapePatterns
 import Lax307052Proofs.TapeZipper
 import Lax307052Proofs.UnaryExpansion
+import Lax307052Proofs.UnaryPolynomial
