@@ -44,6 +44,10 @@ lemma word_mod (k n : ℕ) : word k (n % 2 ^ k) = word k n := by
   apply value_injective (by simp)
   simp [word_value]
 
+lemma word_of_value (xs : List Bool) : word xs.length (value xs) = xs := by
+  apply value_injective (by simp)
+  simp [word_value, Nat.mod_eq_of_lt (value_lt xs)]
+
 lemma word_increment (k n : ℕ) : increment (word k n) = word k (n + 1) := by
   apply value_injective (by simp [increment_length])
   have hi := increment_value (word k n)
@@ -71,5 +75,57 @@ lemma word_eq_iff (k x y : ℕ) (hx : x < 2 ^ k) (hy : y < 2 ^ k) :
     have := congrArg value h
     simpa [word_value, Nat.mod_eq_of_lt hx, Nat.mod_eq_of_lt hy] using this
   · rintro rfl; rfl
+
+lemma ones_value (k : ℕ) : value (List.replicate k true) + 1 = 2 ^ k := by
+  induction k with
+  | zero => rfl
+  | succ k ih => simp [List.replicate_succ, value, pow_succ] <;> omega
+
+lemma word_ones (k : ℕ) : word k (2 ^ k - 1) = List.replicate k true := by
+  apply value_injective (by simp)
+  rw [word_value, Nat.mod_eq_of_lt (Nat.sub_lt (by positivity) (by decide : 0 < 1))]
+  have := ones_value k
+  omega
+
+lemma complement_value (xs : List Bool) : value (xs.map Bool.not) + value xs + 1 = 2 ^ xs.length := by
+  induction xs with
+  | nil => rfl
+  | cons b xs ih => cases b <;> simp [value, pow_succ] <;> omega
+
+lemma word_complement (k n : ℕ) (hn : n < 2 ^ k) :
+    (word k n).map Bool.not = word k (2 ^ k - 1 - n) := by
+  apply value_injective (by simp)
+  have hb : 2 ^ k - 1 - n < 2 ^ k := by
+    have hp : 0 < 2 ^ k := by positivity
+    omega
+  rw [word_value, Nat.mod_eq_of_lt hb]
+  have h := complement_value (word k n)
+  simp only [word_length, word_value, Nat.mod_eq_of_lt hn] at h
+  omega
+
+lemma decrement_word (k n : ℕ) (hn : n < 2 ^ k) :
+    (increment ((word k n).map Bool.not)).map Bool.not =
+      word k (if n = 0 then 2 ^ k - 1 else n - 1) := by
+  rw [word_complement k n hn, word_increment]
+  by_cases hzero : n = 0
+  · subst n
+    have hp : 0 < 2 ^ k := by positivity
+    have he : 2 ^ k - 1 - 0 + 1 = 2 ^ k := by omega
+    rw [he, ← word_mod, Nat.mod_self, word_complement k 0 hp]
+    simp
+  · have hb : 2 ^ k - 1 - n + 1 < 2 ^ k := by omega
+    rw [word_complement k _ hb]
+    congr 1
+    simp only [if_neg hzero]
+    omega
+
+lemma decrement_carry (k n : ℕ) (hn : n < 2 ^ k) :
+    carry ((word k n).map Bool.not) = decide (n = 0) := by
+  have hb : 2 ^ k - 1 - n < 2 ^ k := by
+    have hp : 0 < 2 ^ k := by positivity
+    omega
+  rw [word_complement k n hn, word_carry k _ hb]
+  have hh : (2 ^ k - 1 - n + 1 = 2 ^ k) ↔ n = 0 := by omega
+  simp only [hh]
 
 end Lax307052Proofs.BinaryCounter

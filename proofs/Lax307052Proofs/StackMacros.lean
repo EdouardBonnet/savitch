@@ -56,6 +56,18 @@ def read (src : K) : Macro K Γ σ where
   guard _ _ _ := True
   correct _ _ d hd _ := .pop d _ _ hd
 
+def move (direction : Control Γ σ → Move) : Macro K Γ σ where
+  code := .move direction
+  result w d := StackLanguage.moved w d (direction d.state)
+  guard _ _ _ := True
+  correct _ _ d hd _ := .move d direction hd
+
+def sample : Macro K Γ σ where
+  code := .input (fun s i => {s with input := i})
+  result w d := assigned d {d.state with input := readInput w d.inputHead}
+  guard _ _ _ := True
+  correct _ _ d hd _ := .input d _ hd
+
 def push (dst : K) (g : Control Γ σ → Γ) : Macro K Γ σ where
   code := .push (fun _ => dst) g
   result _ d := pushed d dst (g d.state)
@@ -80,6 +92,26 @@ def copyMap [Inhabited Γ] (src dst aux : K) (f : Γ → Γ) : Macro K Γ σ whe
     Function.update d.store dst ((d.store src).map f)⟩
   guard _ _ d := src ≠ dst ∧ src ≠ aux ∧ dst ≠ aux ∧ d.store aux = []
   correct w b d hd h := StackRoutines.copyMap_exec w b src dst aux h.1 h.2.1 h.2.2.1 f d hd h.2.2.2
+
+def transfer [Inhabited Γ] (src dst : K) (f : Γ → Γ := id) : Macro K Γ σ where
+  code := StackRoutines.transfer src dst f
+  result _ d := StackRoutines.transferred d src dst f
+  guard _ b d := src ≠ dst ∧ (d.store src).length + (d.store dst).length < b
+  correct w b d hd h := StackRoutines.transfer_exec w b src dst h.1 d hd h.2 f
+
+def copyAppend [Inhabited Γ] (src dst aux : K) : Macro K Γ σ where
+  code := StackRoutines.copyAppend src dst aux
+  result _ d := StackRoutines.copiedAppend d src dst
+  guard _ b d := src ≠ dst ∧ src ≠ aux ∧ dst ≠ aux ∧ d.store aux = [] ∧
+    (d.store src).length + (d.store dst).length < b
+  correct w b d hd h := StackRoutines.copyAppend_exec w b src dst aux h.1 h.2.1 h.2.2.1
+    d hd h.2.2.2.1 h.2.2.2.2
+
+def scanPairs (src dst : K) (f : Control Γ σ → Control Γ σ) : Macro K Γ σ where
+  code := StackRoutines.scanPairs src dst f
+  result _ d := StackRoutines.scannedPairs d src dst f
+  guard _ _ _ := src ≠ dst
+  correct w b d hd h := StackRoutines.scanPairs_exec w b src dst h f d hd
 
 def save [Inhabited Γ] (src dst aux : K) (separator : Γ) : Macro K Γ σ where
   code := StackRoutines.pushField src dst aux separator

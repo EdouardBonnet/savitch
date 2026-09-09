@@ -121,4 +121,31 @@ lemma cells_preserved (M : Machine) (w : Word) (v : View M) (a : Action M.Γ M.Q
       | left => cases left <;> simp_all [apply, View.cells] <;> omega
       | right => cases right <;> simp_all [apply, View.cells] <;> omega
 
+lemma cells_eq (M : Machine) (w : Word) (v : View M) (a : Action M.Γ M.Q)
+    (hh : (apply M w v a).left.length < v.cells) :
+    (apply M w v a).cells = v.cells := by
+  cases v with
+  | mk state inputHead left current right =>
+    cases a with
+    | mk next value inputMove workMove =>
+      cases workMove with
+      | stay => rfl
+      | left => cases left <;> simp [apply, View.cells] <;> omega
+      | right => cases right <;> simp_all [apply, View.cells] <;> omega
+
+lemma contents_replicate_blank (M : Machine) (n : ℕ) :
+    contents M (List.replicate n M.blank) = fun _ => M.blank := by
+  funext i
+  by_cases hi : i < n <;> simp [contents, List.getElem?_replicate, hi]
+
+def padded (M : Machine) (t : ℕ) : View M := ⟨M.start, 0, [], M.blank, List.replicate t M.blank⟩
+
+lemma padded_expand (M : Machine) (t : ℕ) : (padded M t).expand = M.initial := by
+  simp only [padded, View.expand, View.word, List.reverse_nil, List.nil_append, List.length_nil,
+    ← List.replicate_succ, contents_replicate_blank, Machine.initial]
+
+@[simp] lemma padded_cells (M : Machine) (t : ℕ) : (padded M t).cells = t + 1 := by
+  simp [padded, View.cells]
+  omega
+
 end Lax307052Proofs.TapeZipper

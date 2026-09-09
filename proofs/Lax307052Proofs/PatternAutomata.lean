@@ -28,6 +28,8 @@ def nullable : Pattern α → Bool
   | .one _ :: _ => false
   | .star _ :: p => nullable p
 
+lemma matches_empty (xs : List α) : Matches [] xs ↔ xs = [] := Iff.rfl
+
 def derivative (a : α) : Pattern α → Finset (Pattern α)
   | [] => ∅
   | .one allowed :: p => if a ∈ allowed then {p} else ∅
@@ -174,6 +176,61 @@ lemma matches_append (p q : Pattern α) (xs : List α) :
 @[simp] lemma matches_star (allowed : Set α) (xs : List α) :
     Matches [.star allowed] xs ↔ ∀ a ∈ xs, a ∈ allowed := by
   simp [Matches]
+
+lemma list_range {β : Type} (f : β → α) (xs : List α) :
+    (∀ a ∈ xs, a ∈ Set.range f) ↔ ∃ ys : List β, xs = ys.map f := by
+  induction xs with
+  | nil => simp
+  | cons a xs ih =>
+    constructor
+    · intro h
+      obtain ⟨b, rfl⟩ := h a (by simp)
+      obtain ⟨ys, rfl⟩ := ih.mp (fun x hx => h x (List.mem_cons_of_mem (f b) hx))
+      exact ⟨b :: ys, rfl⟩
+    · rintro ⟨ys, hys⟩
+      intro x hx
+      rw [hys] at hx
+      obtain ⟨y, _, rfl⟩ := List.mem_map.mp hx
+      exact ⟨y, rfl⟩
+
+lemma matches_star_range {β : Type} (f : β → α) (p : Pattern α) (xs : List α) :
+    Matches (.star (Set.range f) :: p) xs ↔
+      ∃ (ys : List β) (tail : List α), xs = ys.map f ++ tail ∧ Matches p tail := by
+  constructor
+  · rintro ⟨front, tail, rfl, hf, ht⟩
+    obtain ⟨ys, rfl⟩ := (list_range f front).mp hf
+    exact ⟨ys, tail, rfl, ht⟩
+  · rintro ⟨ys, tail, rfl, ht⟩
+    exact ⟨ys.map f, tail, rfl, (list_range f _).mpr ⟨ys, rfl⟩, ht⟩
+
+lemma matches_one_range {β : Type} (f : β → α) (p : Pattern α) (xs : List α) :
+    Matches (.one (Set.range f) :: p) xs ↔ ∃ b tail, xs = f b :: tail ∧ Matches p tail := by
+  simp [Matches, Set.mem_range]
+
+lemma matches_one_single (a : α) (p : Pattern α) (xs : List α) :
+    Matches (.one {a} :: p) xs ↔ ∃ tail, xs = a :: tail ∧ Matches p tail := by
+  simp [Matches]
+
+lemma list_repeat (a : α) (xs : List α) (h : ∀ x ∈ xs, x = a) : xs = List.replicate xs.length a := by
+  induction xs with
+  | nil => rfl
+  | cons x xs ih =>
+    have hx := h x (by simp)
+    have ht := ih (fun y hy => h y (List.mem_cons_of_mem x hy))
+    simp only [List.length_cons, List.replicate_succ]
+    exact congrArg₂ List.cons hx ht
+
+lemma matches_star_single (a : α) (p : Pattern α) (xs : List α) :
+    Matches (.star {a} :: p) xs ↔
+      ∃ n tail, xs = List.replicate n a ++ tail ∧ Matches p tail := by
+  constructor
+  · rintro ⟨front, tail, rfl, hf, ht⟩
+    refine ⟨front.length, tail, ?_, ht⟩
+    exact congrArg (· ++ tail) (list_repeat a front (by simpa using hf))
+  · rintro ⟨n, tail, rfl, ht⟩
+    refine ⟨List.replicate n a, tail, rfl, ?_, ht⟩
+    intro x hx
+    exact (List.mem_replicate.mp hx).2
 
 end
 
