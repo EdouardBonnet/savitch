@@ -1,6 +1,6 @@
 import Lax307052.Savitch
-import Lax307052.SearchAcceptance
-import Lax307052.SearchImplementation
+import Lax307052.Acceptance
+import Lax307052.SearchMachine
 import Lax307052.PolynomialSpace
 import Mathlib.Tactic
 
@@ -14,8 +14,9 @@ open Lax434930.PolynomialSpace Lax434930.NondeterministicPolynomialSpace
 ---
 conclusion: Lax307052.Savitch.savitch
 assumptions:
-  - Lax307052.SearchAcceptance.correct
-  - Lax307052.SearchImplementation.implement
+  - Lax307052.Acceptance.correct
+  - Lax307052.SearchMachine.implement
+  - Lax307052.SearchBounds.quadratic
 ---
 Apply the deterministic search machine to a space-bounded nondeterministic decider.
 -/
@@ -23,16 +24,21 @@ theorem savitch (s : ℕ → ℕ) (hs : Constructible s)
     (hlog : ∀ n, logSpace n ≤ s n) (A : Language) :
     A ∈ NSPACE s → ∃ c : ℕ, 0 < c ∧ A ∈ DSPACE (fun n => c * (s n) ^ 2) := by
   rintro ⟨M, hd, hb⟩
-  obtain ⟨c, D, hc, hdet, hD, hspace⟩ := SearchImplementation.implement M s hs hlog
-  refine ⟨c, hc, D, hdet, ?_, hspace⟩
-  intro w
-  exact ⟨(hD w).1, (hD w).2.trans ((SearchAcceptance.correct M w _ (hb w)).trans (hd w).2)⟩
+  obtain ⟨c, D, hc, hdet, hD, hspace⟩ := SearchMachine.implement M s hs hlog
+  obtain ⟨d, hdpos, hestimate⟩ := SearchBounds.quadratic M
+  refine ⟨c * d, Nat.mul_pos hc hdpos, D, hdet, ?_, ?_⟩
+  · intro w
+    exact ⟨(hD w).1, (hD w).2.trans ((Acceptance.correct M w _ (hb w)).trans (hd w).2)⟩
+  · intro w t e hr
+    have h₁ := hspace w t e hr
+    have h₂ := Nat.mul_le_mul_left c (hestimate w.length (s w.length) (hlog w.length))
+    exact h₁.trans_le (by simpa [Nat.mul_assoc] using h₂)
 
 /--
 ---
 conclusion: Lax307052.PolynomialSpace.pspace_eq_npspace
 assumptions:
-  - Lax307052.PolynomialBounds.polynomial_constructible
+  - Lax307052.PolyBounds.polynomial_constructible
   - Lax307052.Savitch.savitch
 ---
 Enlarge the original polynomial bound to $p(n)+n+2$ and square it.
@@ -44,7 +50,7 @@ theorem polynomial_space : PSPACE = NPSPACE := by
     exact ⟨p, M, hd, hb⟩
   · rintro ⟨p, M, hd, hb⟩
     let s := fun n => p.eval n + n + 2
-    have hs : Constructible s := PolynomialBounds.polynomial_constructible p
+    have hs : Constructible s := PolyBounds.polynomial_constructible p
     have hlog : ∀ n, logSpace n ≤ s n := by
       intro n
       have := Nat.log_le_self 2 (n + 2)

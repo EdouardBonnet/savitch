@@ -1,5 +1,5 @@
 import Lax307052.Savitch
-import Lax307052.PolynomialBounds
+import Lax307052.PolyBounds
 import Lax434930.PolynomialSpace
 import Lax434930.NondeterministicPolynomialSpace
 

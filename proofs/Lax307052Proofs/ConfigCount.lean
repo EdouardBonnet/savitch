@@ -1,4 +1,4 @@
-import Lax307052.ConfigurationCount
+import Lax307052.ConfigCount
 import Mathlib.Tactic
 
 namespace Lax307052Proofs
@@ -14,7 +14,7 @@ def configurationEquiv (M : Machine) (n s : ℕ) :
 
 /--
 ---
-conclusion: Lax307052.ConfigurationCount.count
+conclusion: Lax307052.ConfigCount.count
 assumptions:
 ---
 Count the four components of a bounded configuration.

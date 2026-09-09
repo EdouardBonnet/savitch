@@ -1,4 +1,4 @@
-import Lax307052.FiniteReachability
+import Lax307052.FiniteSearch
 import Mathlib.Tactic
 
 namespace Lax307052Proofs
@@ -29,7 +29,7 @@ lemma within_mono {α : Type} {R : α → α → Prop} {r s : ℕ} {a b : α}
 
 /--
 ---
-conclusion: Lax307052.PathSplitting.split
+conclusion: Lax307052.SplitWalk.split
 assumptions:
 ---
 Split at the $r$th edge, or at the endpoint when the walk is shorter.
@@ -64,9 +64,9 @@ lemma within_one {α : Type} (R : α → α → Prop) (a b : α) :
 
 /--
 ---
-conclusion: Lax307052.RecursiveReachability.search_correct
+conclusion: Lax307052.Recursion.search_correct
 assumptions:
-  - Lax307052.PathSplitting.split
+  - Lax307052.SplitWalk.split
 ---
 Induction on the recursion depth, using the midpoint decomposition.
 -/
@@ -77,7 +77,7 @@ lemma recursive_reachability {N : ℕ} (G : Graph N) (k : ℕ) (a b : Fin N) :
   | succ k ih =>
     simp only [search, List.any_eq_true, Bool.and_eq_true, List.mem_finRange,
       true_and, ih]
-    rw [pow_succ, Nat.mul_two, PathSplitting.split]
+    rw [pow_succ, Nat.mul_two, SplitWalk.split]
 
 lemma walk_reachable {N : ℕ} {G : Graph N} {k : ℕ} {a b : Fin N}
     (h : Walk (fun u v => G u v = true) k a b) : Reachable G a b := by
@@ -87,16 +87,16 @@ lemma walk_reachable {N : ℕ} {G : Graph N} {k : ℕ} {a b : Fin N}
 
 /--
 ---
-conclusion: Lax307052.FiniteReachability.decides_reachability
+conclusion: Lax307052.FiniteSearch.decides_reachability
 assumptions:
-  - Lax307052.RecursiveReachability.search_correct
+  - Lax307052.Recursion.search_correct
   - Lax307052.ShortPaths.short_path
 ---
 The recursion covers every simple path because $N\leq 2^{\lceil\log_2 N\rceil}$.
 -/
 lemma finite_reachability {N : ℕ} (G : Graph N) (a b : Fin N) :
     search G (Nat.clog 2 N) a b = true ↔ Reachable G a b := by
-  rw [RecursiveReachability.search_correct]
+  rw [Recursion.search_correct]
   constructor
   · rintro ⟨k, _, h⟩
     exact walk_reachable h

@@ -1,6 +1,6 @@
-import Lax307052.ConfigurationCorrespondence
-import Lax307052.SearchAcceptance
-import Lax307052.FiniteReachability
+import Lax307052.Runs
+import Lax307052.Acceptance
+import Lax307052.FiniteSearch
 import Mathlib.Tactic
 
 namespace Lax307052Proofs
@@ -78,7 +78,7 @@ lemma decoded_path {M : Machine} {w : Word} {s : ℕ}
 
 /--
 ---
-conclusion: Lax307052.ConfigurationCorrespondence.acceptance
+conclusion: Lax307052.Runs.acceptance
 assumptions:
 ---
 Encode each reachable configuration by its bounded tape prefix and decode each graph edge.
@@ -99,16 +99,16 @@ lemma configuration_acceptance (M : Machine) (w : Word) (s : ℕ)
 
 /--
 ---
-conclusion: Lax307052.SearchAcceptance.correct
+conclusion: Lax307052.Acceptance.correct
 assumptions:
-  - Lax307052.ConfigurationCorrespondence.acceptance
-  - Lax307052.FiniteReachability.decides_reachability
+  - Lax307052.Runs.acceptance
+  - Lax307052.FiniteSearch.decides_reachability
 ---
 Replace each recursive search by graph reachability and apply the configuration correspondence.
 -/
 lemma search_acceptance (M : Machine) (w : Word) (s : ℕ)
     (hs : M.UsesSpace w s) : SearchAccepts M w s ↔ M.Accepts w := by
-  rw [← ConfigurationCorrespondence.acceptance M w s hs]
-  simp only [SearchAccepts, AcceptsBounded, FiniteReachability.decides_reachability]
+  rw [← Runs.acceptance M w s hs]
+  simp only [SearchAccepts, AcceptsBounded, FiniteSearch.decides_reachability]
 
 end Lax307052Proofs

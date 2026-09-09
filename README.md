@@ -9,9 +9,9 @@ recursive reachability, the configuration count, the correspondence between
 runs and configuration paths, and correctness of the configuration search.
 The two main theorems have proofs relative to the following open lemmas:
 
-- `SearchImplementation.implement`: construct a deterministic machine for the
+- `SearchMachine.implement`: construct a deterministic machine for the
   recursive configuration search and prove its quadratic space bound.
-- `PolynomialBounds.polynomial_constructible`: construct a machine that
+- `PolyBounds.polynomial_constructible`: construct a machine that
   realizes the positive space bound `p(n) + n + 2`.
 
 These are substantive machine construction obligations. The submission does

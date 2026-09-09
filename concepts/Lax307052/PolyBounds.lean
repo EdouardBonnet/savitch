@@ -10,11 +10,11 @@ $p(n)+n+2$ is fully space-constructible.
 The machine construction is an open proof obligation.
 -/
 
-namespace Lax307052.PolynomialBounds
+namespace Lax307052.PolyBounds
 
 open SpaceConstructibility
 
 axiom polynomial_constructible (p : Polynomial ℕ) :
   Constructible (fun n => p.eval n + n + 2)
 
-end Lax307052.PolynomialBounds
+end Lax307052.PolyBounds
