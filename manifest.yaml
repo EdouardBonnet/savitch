@@ -6,4 +6,15 @@ title: "Savitch's Theorem"
 authors:
   - name: Édouard Bonnet
   - name: gpt-6-astra
-bibEntries: []
+bibEntries:
+  - |
+    @article{Savitch1970,
+      author = {Walter J. Savitch},
+      title = {Relationships between Nondeterministic and Deterministic Tape Complexities},
+      journal = {Journal of Computer and System Sciences},
+      volume = {4},
+      number = {2},
+      pages = {177--192},
+      year = {1970},
+      doi = {10.1016/S0022-0000(70)80006-X}
+    }
