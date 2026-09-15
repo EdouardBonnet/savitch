@@ -1,5 +1,7 @@
 import Lax307052Proofs.Reachability
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs
 
 open Lax307052 Lax307052.Reachability

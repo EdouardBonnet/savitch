@@ -1,5 +1,8 @@
 import Lax307052.ConfigCount
+
 import Mathlib.Tactic
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs
 

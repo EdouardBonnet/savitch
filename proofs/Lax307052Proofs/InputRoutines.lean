@@ -1,5 +1,7 @@
 import Lax307052Proofs.StackMacros
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.InputRoutines
 
 open Lax434930.PolynomialTime Lax434930.SpaceMachines

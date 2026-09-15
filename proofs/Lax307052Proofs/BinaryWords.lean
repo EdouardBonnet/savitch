@@ -1,5 +1,7 @@
 import Lax307052Proofs.BinaryCounter
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.BinaryCounter
 
 def word : ℕ → ℕ → List Bool

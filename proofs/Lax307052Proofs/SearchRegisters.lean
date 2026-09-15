@@ -1,5 +1,8 @@
 import Lax307052Proofs.BinaryWords
+
 import Lax307052Proofs.StackSearch
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.SearchProgram
 

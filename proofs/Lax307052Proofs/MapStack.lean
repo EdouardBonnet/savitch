@@ -1,5 +1,7 @@
 import Lax307052Proofs.StackRoutines
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.StackRoutines
 
 open Lax434930.PolynomialTime Lax434930.SpaceMachines
@@ -42,7 +44,7 @@ lemma copyMap_exec (w : Word) (bound : ℕ) (src dst aux : K)
   have hc := copy_exec w bound src dst aux h₁ h₂ h₃ d hd ha
   have hm := mapStack_exec w bound dst aux h₃ f _ hc.good.2
     (by simp [Ne.symm h₃, ha])
-  simpa using Exec.seq hc hm
+  simpa using! Exec.seq hc hm
 
 end
 

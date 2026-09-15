@@ -1,5 +1,8 @@
 import Lax307052Proofs.FiniteCoding
+
 import Lax307052Proofs.StackTransducer
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.BitDecoder
 

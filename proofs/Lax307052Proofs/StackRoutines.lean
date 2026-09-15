@@ -1,5 +1,7 @@
 import Lax307052Proofs.StackLanguage
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.StackRoutines
 
 open Lax434930.PolynomialTime Lax434930.SpaceMachines
@@ -126,7 +128,7 @@ lemma clear_exec (w : Word) (bound : ℕ) (src : K)
     have hr := Exec.pop d (fun _ => src) (fun s value => {s with value := value}) hd
     have hl := Exec.loop_false (fun s : Control Γ σ => s.value.isSome) (read src) _ hr.good.2
       (by simp [popped, hxs])
-    simpa [cleared, popped, hxs] using Exec.seq hr hl
+    simpa [cleared, popped, hxs] using! Exec.seq hr hl
   | cons g xs ih =>
     let dr := popped d src (fun s value => {s with value := value})
     have hr : Exec w bound (read src) d dr := Exec.pop d _ _ hd
@@ -149,13 +151,13 @@ lemma prefix_exec (w : Word) (bound : ℕ) (dst : K) (xs : List Γ)
     Exec w bound (putWord dst xs) d
       ⟨d.state, d.inputHead, Function.update d.store dst (xs ++ d.store dst)⟩ := by
   induction xs with
-  | nil => simpa using Exec.skip d hd
+  | nil => simpa using! Exec.skip d hd
   | cons g xs ih =>
     have hx := ih (by simp only [List.length_cons] at hb; omega)
     have hs := Exec.push _ (fun _ => dst) (fun _ => g) hx.good.2
       (good_pushed hx.good.2 dst g
         (by simpa [Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hb))
-    simpa [pushed] using Exec.seq hx hs
+    simpa [pushed] using! Exec.seq hx hs
 
 def fanout [Inhabited Γ] (src first second : K) : Code (K := K) (Γ := Γ) (σ := σ) :=
   .seq (read src) (.loop (fun s => s.value.isSome)
@@ -210,7 +212,7 @@ lemma fanout_exec [Inhabited Γ] (w : Word) (bound : ℕ) (src first second : K)
     have hw₂ : Exec w bound (write second) dp₁ dp₂ := by
       simpa [write, dp₂, dp₁, pushed, hsv] using
         (Exec.push dp₁ (fun _ => second) (fun s => s.value.getD default) hd₁
-          (by simpa [dp₁, pushed, hsv] using hd₂))
+          (by simpa [dp₁, pushed, hsv] using! hd₂))
     have hsrc : dp₂.store src = xs := by simp [dp₂, dp₁, pushed, dr, popped, h₁, h₂, hxs]
     have hfirst : dp₂.store first = g :: d.store first := by simp [dp₂, dp₁, pushed, h₃, hf]
     have hsecond : dp₂.store second = g :: d.store second := by simp [dp₂, pushed, hg₁]
@@ -272,7 +274,7 @@ lemma copy_exec [Inhabited Γ] (w : Word) (bound : ℕ) (src dst aux : K)
   have hs : dc.store src = d.store src := by simp [dc, cleared, h₁]
   have ht := copyAppend_exec w bound src dst aux h₁ h₂ h₃ dc hc.good.2
     (by simp [dc, cleared, Ne.symm h₃, ha]) (by simpa [dc, cleared, h₁] using hd.2 src)
-  simpa [copiedAppend, dc, cleared, h₁] using Exec.seq hc ht
+  simpa [copiedAppend, dc, cleared, h₁] using! Exec.seq hc ht
 
 def transferUntil [Inhabited Γ] (src dst : K) (stop : Γ → Bool) : Code (K := K) (Γ := Γ) (σ := σ) :=
   .seq (read src) (.loop (fun s => s.value.isSome && !(s.value.map stop).getD true)
@@ -354,7 +356,7 @@ lemma pushField_exec [Inhabited Γ] (w : Word) (bound : ℕ) (src dst aux : K)
   have ht := copyAppend_exec w bound src dst aux h₁ h₂ h₃ dp hpGood
     (by simp [dp, pushed, Ne.symm h₃, ha]) (by
       simpa [dp, pushed, h₁, Nat.add_assoc] using hb)
-  simpa [copiedAppend, dp, pushed, h₁] using Exec.seq hp ht
+  simpa [copiedAppend, dp, pushed, h₁] using! Exec.seq hp ht
 
 def popField [Inhabited Γ] (src dst aux : K) (separator : Γ) : Code (K := K) (Γ := Γ) (σ := σ) :=
   .seq (clear dst) (.seq (transferUntil src aux (fun g => decide (g = separator))) (transfer aux dst))

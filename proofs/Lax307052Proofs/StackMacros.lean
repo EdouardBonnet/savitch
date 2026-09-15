@@ -1,6 +1,9 @@
 import Lax307052Proofs.PairScan
+
 import Lax307052Proofs.MapStack
 import Lax307052Proofs.BinaryWords
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.StackMacros
 

@@ -1,8 +1,11 @@
 import Lax307052.Savitch
+
 import Lax307052.Acceptance
 import Lax307052.SearchMachine
 import Lax307052.PolynomialSpace
 import Mathlib.Tactic
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs
 

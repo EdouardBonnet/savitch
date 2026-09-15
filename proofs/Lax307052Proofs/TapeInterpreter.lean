@@ -1,5 +1,8 @@
 import Lax307052Proofs.StackMachine
+
 import Lax307052Proofs.TapeZipper
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.TapeInterpreter
 
@@ -241,7 +244,7 @@ lemma run_simulation (hd : M.Deterministic) (w : Word) (s : ℕ) (hs : M.UsesSpa
     have hchoice : choose M v.state (readInput w v.inputHead) v.current = some a := by
       apply choose_action M hd _ _ _ a
       rw [← hv] at ha
-      simpa only [TapeZipper.current_scanned] using ha
+      simpa only [TapeZipper.current_scanned] using! ha
     obtain ⟨l, hl⟩ := action_path M leftKey rightKey enc dec hne hdec₀ hdec w s v a
       hin hcells hchoice hcells'
     exact ⟨_, hv', hcells', t + l, ht.append hl⟩
@@ -254,7 +257,7 @@ lemma terminal_halts (w : Word) (v : TapeZipper.View M) (hv : M.Terminal w v.exp
     | some a =>
       have ha := choose_mem M v.state (readInput w v.inputHead) v.current a h
       exact (hv (M.execute w v.expand a) ⟨a,
-        by simpa only [TapeZipper.current_scanned] using ha, rfl⟩).elim
+        by simpa only [TapeZipper.current_scanned] using! ha, rfl⟩).elim
   simp [program, Program.step, encode, point, hc]
 
 include hne hdec₀ hdec in

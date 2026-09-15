@@ -1,5 +1,8 @@
 import Lax307052Proofs.ConfigurationWords
+
 import Lax307052Proofs.PatternAutomata
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.ConfigurationWords
 

@@ -1,5 +1,7 @@
 import Lax307052Proofs.StackRoutines
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.StackRoutines
 
 open Lax434930.PolynomialTime Lax434930.SpaceMachines
@@ -27,7 +29,7 @@ lemma readPair_exec (w : Word) (bound : ℕ) (first second : K) (hne : first ≠
     Exec w bound (readPair first second) d (readPairData d first second) := by
   have h₁ := Exec.pop d (fun _ => first) (fun s value => {s with value := value}) hd
   have h₂ := Exec.pop _ (fun _ => second) (fun s other => {s with other := other}) h₁.good.2
-  simpa [readPairData, withPair, popped, Ne.symm hne] using Exec.seq h₁ h₂
+  simpa [readPairData, withPair, popped, Ne.symm hne] using! Exec.seq h₁ h₂
 
 def pairFold (f : Control Γ σ → Control Γ σ) : List Γ → List Γ → Control Γ σ → Control Γ σ
   | [], [], s => withPair s none none
@@ -116,7 +118,7 @@ lemma compareWords_exec (w : Word) (bound : ℕ) (first second : K) (hne : first
         Function.update (Function.update d.store first []) second []⟩ := by
   have ha := Exec.assign d (fun s => {s with flag := true}) hd
   have hs := scanPairs_exec w bound first second hne comparePair _ ha.good.2
-  simpa [scannedPairs, assigned, compare_fold] using Exec.seq ha hs
+  simpa [scannedPairs, assigned, compare_fold] using! Exec.seq ha hs
 
 end
 

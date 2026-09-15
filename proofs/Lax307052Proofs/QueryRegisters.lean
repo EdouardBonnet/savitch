@@ -1,7 +1,10 @@
 import Lax307052Proofs.EncodedGraph
+
 import Lax307052Proofs.BitDecoder
 import Lax307052Proofs.InputParser
 import Lax307052Proofs.SearchRegisters
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.GraphQuery
 

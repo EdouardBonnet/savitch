@@ -1,5 +1,8 @@
 import Lax307052Proofs.TapePatterns
+
 import Lax307052Proofs.InputRoutines
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.ConfigurationWords
 

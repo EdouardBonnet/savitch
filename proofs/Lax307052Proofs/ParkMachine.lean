@@ -1,5 +1,8 @@
 import Lax307052Proofs.StackLanguage
+
 import Lax307052.SpaceConstructibility
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.ParkMachine
 

@@ -1,5 +1,7 @@
 import Lax307052Proofs.MachinePatterns
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.ConfigurationWords
 
 open Lax434930.PolynomialTime Lax434930.SpaceMachines PatternAutomata
@@ -104,7 +106,7 @@ lemma terminal_complete (M : Machine) (w : Word) (k : ℕ) (v : TapeZipper.View 
   have htrans : M.transition v.state (readInput w v.inputHead) v.current = ∅ := by
     apply Finset.eq_empty_of_forall_notMem
     intro a ha
-    exact hhalt (M.execute w v.expand a) ⟨a, by simpa [TapeZipper.current_scanned] using ha, rfl⟩
+    exact hhalt (M.execute w v.expand a) ⟨a, by simpa [TapeZipper.current_scanned] using! ha, rfl⟩
   let bits := BinaryCounter.word k v.inputHead
   let pairs : List (Letter M × Letter M) := (header M v.state (readInput w v.inputHead), .inl true) ::
     (bits.map (fun b => (bit M b, .inl true)) ++ (split M, .inl true) ::
