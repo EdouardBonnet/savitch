@@ -1,6 +1,9 @@
 import Lax307052Proofs.FiniteCoding
+
 import Lax307052Proofs.TapeZipper
 import Lax307052.BoundedConfigurations
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.ConfigurationWords
 

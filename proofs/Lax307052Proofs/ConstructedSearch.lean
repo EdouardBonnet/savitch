@@ -1,7 +1,10 @@
 import Lax307052Proofs.SearchInitialization
+
 import Lax307052Proofs.ProgramComposition
 import Lax307052Proofs.TapeInterpreter
 import Lax307052.SpaceConstructibility
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.ConstructedSearch
 

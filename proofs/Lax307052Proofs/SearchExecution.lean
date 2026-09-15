@@ -1,5 +1,7 @@
 import Lax307052Proofs.SearchSimulation
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.SearchProgram
 
 open StackSearch StackMacros

@@ -1,5 +1,8 @@
 import Lax307052Proofs.StackMachine
+
 import Lax434930.SpaceBounds
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.StackLanguage
 

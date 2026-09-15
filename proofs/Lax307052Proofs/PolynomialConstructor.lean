@@ -1,6 +1,9 @@
 import Lax307052Proofs.CountInput
+
 import Lax307052Proofs.ParkMachine
 import Mathlib.Algebra.Polynomial.Eval.Degree
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.UnaryPolynomial
 
@@ -35,7 +38,7 @@ lemma sum_exec {m : ℕ} (coeff : ℕ → ℕ) (count : ℕ) (hcount : count ≤
     have heb : coeff count * n ^ count + (de.store .output).length < bound := by
       simpa [de, grown, total, Nat.add_assoc, Nat.add_comm, Nat.add_left_comm] using hb
     have hm := monomial_exec count (by omega) (coeff count) n w bound de hs.good.2 hen hea hec heb
-    simpa only [de, grown_add] using Exec.seq hs hm
+    simpa only [de, grown_add] using! Exec.seq hs hm
 
 def polynomialCode (p : Polynomial ℕ) : Code p.natDegree := sumCode p.coeff (p.natDegree + 1) le_rfl
 
@@ -44,7 +47,7 @@ lemma polynomial_exec (p : Polynomial ℕ) (n : ℕ) (w : Word) (bound : ℕ) (d
     (ha : d.store .aux = []) (hc : ∀ k : Fin p.natDegree, d.store (.counter k) = [])
     (hb : p.eval n + (d.store .output).length < bound) :
     Exec w bound (polynomialCode p) d (grown d (p.eval n)) := by
-  simpa only [Polynomial.eval_eq_sum_range] using
+  simpa only [Polynomial.eval_eq_sum_range] using!
     sum_exec p.coeff (p.natDegree + 1) le_rfl n w bound d hd hn ha hc
       (by simpa only [Polynomial.eval_eq_sum_range] using hb)
 

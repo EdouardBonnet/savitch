@@ -1,5 +1,7 @@
 import Lax307052Proofs.StackLanguage
 
+set_option backward.isDefEq.respectTransparency false
+
 namespace Lax307052Proofs.ProgramComposition
 
 open Lax434930.PolynomialTime Lax434930.SpaceMachines

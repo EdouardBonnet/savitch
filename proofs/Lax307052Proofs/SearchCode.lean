@@ -1,5 +1,8 @@
 import Lax307052Proofs.SearchRegisters
+
 import Lax307052Proofs.StackMacros
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.SearchProgram
 

@@ -1,5 +1,8 @@
 import Lax307052Proofs.PolynomialConstructor
+
 import Lax307052.PolyBounds
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs
 

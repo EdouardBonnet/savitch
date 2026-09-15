@@ -1,7 +1,10 @@
 import Mathlib.Computability.DFA
+
 import Mathlib.Data.List.Infix
 import Mathlib.Data.Fintype.Sets
 import Mathlib.Tactic
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.PatternAutomata
 

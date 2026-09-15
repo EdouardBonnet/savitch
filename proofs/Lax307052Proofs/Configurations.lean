@@ -1,7 +1,10 @@
 import Lax307052.Runs
+
 import Lax307052.Acceptance
 import Lax307052.FiniteSearch
 import Mathlib.Tactic
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs
 

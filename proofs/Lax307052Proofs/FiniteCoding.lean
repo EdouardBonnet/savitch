@@ -1,5 +1,8 @@
 import Lax307052Proofs.BinaryWords
+
 import Mathlib.Data.Set.Finite.List
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.FiniteCoding
 

@@ -1,5 +1,8 @@
 import Lax307052Proofs.ConfigurationWords
+
 import Lax307052Proofs.StackTransducer
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.InputParser
 
@@ -59,7 +62,7 @@ lemma run_correct (M : Machine) (xs : List (Letter M)) :
       cases a with
       | header q i =>
         simpa only [run, step, start, Option.toList_none, List.nil_append, desiredInput, inputBits,
-          List.head?_cons, List.tail_cons, readBit] using run_field M i xs
+          List.head?_cons, List.tail_cons, readBit] using! run_field M i xs
       | bit b => simp [run, step, start, run_rest, desiredInput, inputBits]
       | split => simp [run, step, start, run_rest, desiredInput, inputBits]
       | cell g h => simp [run, step, start, run_rest, desiredInput, inputBits]

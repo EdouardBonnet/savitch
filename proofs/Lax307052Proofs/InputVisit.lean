@@ -1,5 +1,8 @@
 import Lax307052Proofs.InputRoutines
+
 import Lax307052Proofs.BinaryDecrement
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.InputRoutines
 

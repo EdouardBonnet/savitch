@@ -1,6 +1,9 @@
 import Lax307052Proofs.ConstructedSearch
+
 import Lax307052.SearchMachine
 import Lax307052.Acceptance
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs
 

@@ -1,5 +1,8 @@
 import Lax307052.Reachability
+
 import Mathlib.Tactic
+
+set_option backward.isDefEq.respectTransparency false
 
 /-!
 An explicit stack evaluator for bounded reachability. Adjacency is supplied

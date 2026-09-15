@@ -1,5 +1,7 @@
 import Lax307052Proofs.MachinePaths
 
+set_option backward.isDefEq.respectTransparency false
+
 /-!
 Finite stack programs with a separate read-only input head, and their
 translation to the work-tape model of lax-434930. Stack symbols occupy

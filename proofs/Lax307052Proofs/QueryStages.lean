@@ -1,6 +1,9 @@
 import Lax307052Proofs.DecodeQuery
+
 import Lax307052Proofs.ParseQuery
 import Lax307052Proofs.AutomatonQuery
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.GraphQuery
 

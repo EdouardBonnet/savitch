@@ -1,6 +1,9 @@
 import Lax307052Proofs.ConfigurationEncoding
+
 import Lax307052Proofs.Configurations
 import Lax307052Proofs.ShortPaths
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.EncodedGraph
 

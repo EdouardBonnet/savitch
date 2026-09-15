@@ -1,5 +1,8 @@
 import Lax307052Proofs.QueryStages
+
 import Lax307052Proofs.SearchExecution
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.GraphQuery
 

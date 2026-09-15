@@ -1,5 +1,8 @@
 import Lax307052Proofs.QueryRegisters
+
 import Lax307052Proofs.InputVisit
+
+set_option backward.isDefEq.respectTransparency false
 
 namespace Lax307052Proofs.GraphQuery
 
